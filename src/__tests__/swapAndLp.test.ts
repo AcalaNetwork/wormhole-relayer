@@ -275,14 +275,10 @@ describe('route and rescue', () => {
     expect(routerCode).to.eq('0x');
     expect(bal1.routerTokenBal.toNumber()).to.eq(0);
 
-    // relayer should receive swap fee
-    const swapFee = parseUnits('0.0035', 9);
-    expect(bal1.relayerTokenBal.sub(bal0.relayerTokenBal).toBigInt()).to.eq(swapFee.toBigInt());
-
-    // user should receive 3 ACA drop and token back
-    expect(bal1.userBal.sub(bal0.userBal).toBigInt()).to.eq(parseEther('3').toBigInt());
-    expect(bal1.userTokenBal.sub(bal0.userTokenBal).toBigInt())
-      .to.eq(trasnferAmount.sub(swapFee).toBigInt());
+    // Rescue returns the full deposit without a gas drop or swap fee.
+    expect(bal1.relayerTokenBal.toBigInt()).to.eq(bal0.relayerTokenBal.toBigInt());
+    expect(bal1.userBal.toBigInt()).to.eq(bal0.userBal.toBigInt());
+    expect(bal1.userTokenBal.sub(bal0.userTokenBal).toBigInt()).to.eq(trasnferAmount.toBigInt());
   });
 });
 

@@ -144,12 +144,12 @@ export const rescueSwapAndLp = async (params: SwapAndLpParams) => {
     minShareAmount: params.minShareAmount ?? 0,
   };
 
-  const isGasDrop = true;
+  const isGasDrop = false;
   const tx = await factory.deployDropAndSwapStakeRouterAndRescue(
     feeAddr,
     insts,
     params.token,
-    DROP_AMOUNT_ACA,
+    0,
     isGasDrop,
   );
   const receipt = await tx.wait();
